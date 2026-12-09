@@ -6,6 +6,7 @@ on:
     paths:
       - ROADMAP.md
       - build_roadmap.py
+      - private.enc
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
