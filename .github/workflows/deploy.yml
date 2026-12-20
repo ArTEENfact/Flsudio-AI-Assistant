@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ROADMAP.md
+      - ROADMAP_EN.md
       - build_roadmap.py
       - private.enc
       - .github/workflows/deploy.yml
@@ -35,6 +36,7 @@ jobs:
           python3 build_roadmap.py
           mkdir -p _site
           cp ROADMAP.html _site/index.html
+          cp ROADMAP.html ROADMAP_EN.html _site/
       - name: Upload site
         uses: actions/upload-pages-artifact@v4
         with:
