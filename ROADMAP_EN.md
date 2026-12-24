@@ -1,7 +1,7 @@
 # 🗺️ ROADMAP — Local AI Assistant
 
-> **Version:** 1.9 · **Updated:** 20.12.2026  
-> **Status:** active development · **Current stage:** 10.6.0 — Pattern Controller installed and tested; next: safe Playlist automation, then plugin research  
+> **Version:** 2.0 · **Updated:** 24.12.2026  
+> **Status:** active development · **Current stage:** 11.0.0 — Intelligent Core, in development  
 > **Goal:** a free local AI assistant for Windows that can analyze projects, control FL Studio, search the web, remember conversations, and integrate with other applications.
 
 ---
@@ -31,7 +31,7 @@ Percentages are based on the number of fully completed stages, not the amount of
 | 08 | Project Reader | ✅ |
 | 09 | FL Controller | ✅ 9.2.1 |
 | 10 | Plugin Researcher | 🟡 open Piano Roll automated; plugin research continues |
-| 11 | Advanced Controller | 🟡 10.6.0: pattern control tested; Playlist is experimental, automation remains to be implemented |
+| 11 | Advanced Controller | 🟡 11.0.0 in development; 50/50 automated tests |
 | 12 | GUI | 🟡 basic interface ready |
 | 13 | Optimization | ⚪ |
 | 14 | Standalone Application | ⚪ |
@@ -267,6 +267,19 @@ This release series covers both Piano Roll research (stage 10) and the beginning
 
 **10.6.0 scope:** pattern operations and Playlist diagnostics are confirmed. Automatic clip placement in the local app, pattern deletion/cloning and comprehensive rollback are not implemented. Stage 11 remains in progress.
 
+#### 11.0.0 — Intelligent Core (24.12.2026, in development)
+
+- [x] Updated intelligent core and intent-based request routing.
+- [x] Structured musical part generation and score validation before writing.
+- [x] Protection of original notes and project identity.
+- [x] Plugin documentation research and web search fallbacks.
+- [x] 50/50 automated tests passed; a model-generated plan of 16 bars and 64 events passed validation.
+- [ ] Complete musical revision tests.
+- [ ] Verify the new apply/rollback cycle in real FL Studio.
+- [ ] Final acceptance of 11.0.0.
+
+The latest musical test stopped before revision; no write to FL Studio was performed. Playlist automation remains pending.
+
 ---
 
 ## III. Interface and stabilization
@@ -348,7 +361,7 @@ Basic memory in stage 06 remains complete. The expansion is intended to limit co
 - [ ] Provide lossless migration of existing memory and regression tests for commands and history restoration.
 - [ ] Test long conversations, context consumption, summary quality and chat isolation.
 
-The file format and exact implementation order still need approval. All memory storage and processing are planned to be local, without paid APIs. Until optimization begins, do not delete or change existing memory; its current size does not require urgent migration. Playlist Controller remains the priority, followed by Plugin Researcher.
+The file format and exact implementation order still need approval. All memory storage and processing are planned to be local, without paid APIs. Until optimization begins, do not delete or change existing memory; its current size does not require urgent migration. Current priority: acceptance of 11.0.0.
 
 ---
 
@@ -449,7 +462,7 @@ User → GUI → Python core ↔ Ollama / GPT-OSS:20b
 | MCP | Persistent connection; 165 tools discovered, 31 read tools allowed; writes go through verified controllers |
 | Last confirmed baseline build | 10.5.4 — Native Window Activation; 80 automated tests and real-world testing passed |
 | Current installed build | 10.6.0 — Pattern Controller; 10/10 controller tests and real-world testing; full previous regression suite not rerun |
-| Next task | Safe Playlist clip placement, then plugin research |
+| Next task | Musical revision, real apply/rollback and acceptance of 11.0.0 |
 
 The internal source file list and file locations have been moved to Developer Access. The public roadmap includes only version and capability information.
 
@@ -459,7 +472,7 @@ The internal source file list and file locations have been moved to Developer Ac
 
 ## 📌 Next working session
 
-**Checkpoint 10.6.0 — Pattern Controller is complete within its stated scope. Next: Playlist Controller.**
+**Current checkpoint: 11.0.0 in development. First complete musical revision, real apply/rollback testing and final acceptance; the following tasks remain pending.**
 
 1. Complete the visual Playlist workflow: establish the selected source, dynamically recognize the track/bar, check free space and verify the result; then integrate safe placement with confirmation and protection against repeated writes.
 2. After patterns and Playlist, continue Plugin Researcher: identify plugin types, search official documentation, research parameter purposes, explain effects and select settings, then control parameters.
@@ -470,6 +483,10 @@ The internal source file list and file locations have been moved to Developer Ac
 The tested 10.5.4 and 10.6.0 scenarios do not need to be reimplemented. Preserve modularity, confirmation of significant actions, reversibility where possible, and verification of actual changes.
 
 ## 📝 Development log
+
+### 24.12.2026 — Roadmap v2.0 · 11.0.0
+
+Intelligent Core in development: 50/50 automated tests; 16-bar, 64-event plan validated. Real write and rollback acceptance pending. Overall progress unchanged.
 
 ### 20.12.2026 — Roadmap v1.9 · 10.6.0 Pattern Controller
 
@@ -589,4 +606,4 @@ The tested 10.5.4 and 10.6.0 scenarios do not need to be reimplemented. Preserve
 - Incorporate new ideas into the relevant stages; record major scope changes in the log. Moving remaining advanced features from completed stages 8–9 to stages 10–11 in version 1.1 was an editorial clarification, not a claim of implementation.
 - Do not use Deep Research without an explicit request.
 
-*Roadmap v1.9 · 20.12.2026 · 10.6.0 Pattern Controller: 10/10 controller tests and real-world verification; next — Playlist Controller, then Plugin Researcher.*
+*Roadmap v2.0 · 24.12.2026 · 11.0.0 in development.*
